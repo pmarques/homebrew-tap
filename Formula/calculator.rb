@@ -16,6 +16,9 @@ class Calculator < Formula
   def install
     arch = Hardware::CPU.arm? ? "arm64" : "amd64"
     bin.install "calculator-darwin-#{arch}" => "calculator"
+
+    # Remove the extended attribute that causes the "Operation not permitted" error
+    system "xattr", "-c", bin/"calculator"
   end
 
   test do
